@@ -1,0 +1,52 @@
+<div class="container">
+
+<h2>Your Cart</h2>
+
+<div *ngIf="cart?.items?.length > 0">
+<table class="table mt-3">
+
+<thead>
+
+<tr>
+<th>Product</th>
+<th>Quantity</th>
+<th>Price</th>
+<th>Total</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr *ngFor="let item of cart?.items">
+
+<td>{{item.productName}}</td>
+
+<td>{{item.quantity}}</td>
+
+<td>{{item.productPrice}}</td>
+
+<td>{{item.productPrice * item.quantity}}</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<a routerLink="/checkout" class="btn btn-primary mt-3">
+Checkout
+</a>
+</div>
+
+<div *ngIf="cart?.items?.length == 0">
+
+<h4>Your cart is empty</h4>
+
+<a routerLink="/products" class="btn btn-primary">
+Go Shopping
+</a>
+
+</div>
+
+</div>
